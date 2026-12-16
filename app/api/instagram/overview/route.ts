@@ -137,7 +137,12 @@ export async function GET(request: NextRequest) {
       ? MAX_POSTS
       : Math.min(requestedCount as number, MAX_POSTS);
 
-    const media = await getAllUserMedia({ context: accessToken, max: target });
+    // Zernio reporting stays on its newest page: each post below costs its own
+    // insights call through Zernio, and the limitation copy says 25.
+    const media = await getAllUserMedia({
+      context: accessToken,
+      max: account.provider === "ZERNIO" ? Math.min(target, 25) : target,
+    });
     const truncated =
       media.length >= MAX_POSTS ||
       (account.provider === "ZERNIO" && media.length >= 25);

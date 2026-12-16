@@ -78,7 +78,7 @@ const faqs: Array<{ q: string; a: React.ReactNode }> = [
     q: "Are there differences between providers?",
     a: (
       <>
-        Yes. With Zernio, the post picker shows the latest 25 posts. Reporting
+        Yes. With Zernio, post reporting covers the latest 25 posts. Reporting
         needs its analytics add-on and synced data, and follower snapshots can
         be up to 24 hours old. Inbox previews are omitted when message direction
         is unavailable; opening threads and replying are supported. Read the{" "}

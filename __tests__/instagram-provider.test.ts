@@ -333,6 +333,53 @@ it("recognizes Reels only from an explicit Instagram Reel permalink", async () =
   expect(media[1].media_product_type).toBeUndefined();
 });
 
+it("pages Zernio posts with nextCursor up to the requested limit", async () => {
+  fetchMock.mockReset();
+  vi.stubGlobal("fetch", fetchMock);
+  const post = (id: string) => ({
+    id,
+    message: "",
+    createdTime: "2026-09-08T12:00:00.000Z",
+    mediaType: "image",
+  });
+  respond({
+    posts: Array.from({ length: 100 }, (_, i) => post(`p${i}`)),
+    pagination: { hasMore: true, nextCursor: "c1" },
+  });
+  respond({
+    posts: Array.from({ length: 100 }, (_, i) => post(`q${i}`)),
+    pagination: { hasMore: true, nextCursor: "c2" },
+  });
+  const media = await getUserMedia({ context, limit: 150 });
+  expect(media).toHaveLength(150);
+  expect(media[100].id).toBe("q0");
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  const urls = fetchMock.mock.calls.map(([url]) => new URL(String(url)));
+  expect(urls[0].searchParams.get("limit")).toBe("100");
+  expect(urls[0].searchParams.get("cursor")).toBeNull();
+  expect(urls[1].searchParams.get("limit")).toBe("50");
+  expect(urls[1].searchParams.get("cursor")).toBe("c1");
+});
+
+it("stops paging Zernio posts when there are no more", async () => {
+  fetchMock.mockReset();
+  vi.stubGlobal("fetch", fetchMock);
+  respond({
+    posts: [
+      {
+        id: "only",
+        message: "",
+        createdTime: "2026-09-08T12:00:00.000Z",
+        mediaType: "image",
+      },
+    ],
+    pagination: { hasMore: false, nextCursor: null },
+  });
+  const media = await getUserMedia({ context, limit: 300 });
+  expect(media.map((m) => m.id)).toEqual(["only"]);
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
 it("adds a repeatable idempotency key and stops on an unconfirmed direct send", async () => {
   fetchMock.mockReset();
   vi.stubGlobal("fetch", fetchMock);

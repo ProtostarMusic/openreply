@@ -72,22 +72,41 @@ export async function getUserMedia({
 }): Promise<meta.InstagramMedia[]> {
   if (context.provider === "META")
     return meta.getUserMedia(context, limit, context.instagramId);
-  const result = await zernioRequest<{
-    posts: {
-      id: string;
-      message: string;
-      createdTime: string;
-      picture?: string;
-      permalink?: string;
-      mediaType: string;
-      likeCount?: number;
-      commentCount?: number;
-    }[];
-  }>({
-    apiKey: context.apiKey,
-    path: `/accounts/${encodeURIComponent(context.accountId)}/posts`,
-  });
-  return result.posts.slice(0, limit).map((p) => ({
+  type ZernioPost = {
+    id: string;
+    message: string;
+    createdTime: string;
+    picture?: string;
+    permalink?: string;
+    mediaType: string;
+    likeCount?: number;
+    commentCount?: number;
+  };
+  // Zernio pages this list: at most 100 posts a page (a larger `limit` is a
+  // 400, not clamped), with `pagination.nextCursor` for the next, older page.
+  const posts: ZernioPost[] = [];
+  const seen = new Set<string>();
+  let cursor: string | undefined;
+  do {
+    const query = new URLSearchParams({
+      limit: String(Math.min(100, Math.max(1, limit - posts.length))),
+      ...(cursor ? { cursor } : {}),
+    });
+    const page = await zernioRequest<{
+      posts: ZernioPost[];
+      pagination?: { hasMore: boolean; nextCursor?: string | null };
+    }>({
+      apiKey: context.apiKey,
+      path: `/accounts/${encodeURIComponent(context.accountId)}/posts?${query}`,
+    });
+    posts.push(...page.posts);
+    cursor = page.pagination?.hasMore
+      ? (page.pagination.nextCursor ?? undefined)
+      : undefined;
+    if (!cursor || seen.has(cursor)) break;
+    seen.add(cursor);
+  } while (posts.length < limit);
+  return posts.slice(0, limit).map((p) => ({
     id: p.id,
     caption: p.message,
     timestamp: p.createdTime,
