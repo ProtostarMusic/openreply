@@ -50,6 +50,7 @@ interface LoadedCampaign {
   followUpEnabled: boolean;
   followUpMessage: string | null;
   followUpDelayMinutes: number | null;
+  followUpOnlyIfNoClick?: boolean;
   publicReplyEnabled: boolean;
   publicReplyMessage: string | null;
   publicReplyMessages: string[];
@@ -184,6 +185,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
   const [followUpEnabled, setFollowUpEnabled] = useState(false);
   const [followUpMessage, setFollowUpMessage] = useState("");
   const [followUpDelayMinutes, setFollowUpDelayMinutes] = useState(0);
+  const [followUpOnlyIfNoClick, setFollowUpOnlyIfNoClick] = useState(false);
 
   const [previewTab, setPreviewTab] = useState<PreviewTab>("dm");
 
@@ -293,6 +295,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
         setFollowUpEnabled(c.followUpEnabled ?? false);
         setFollowUpMessage(c.followUpMessage ?? "");
         setFollowUpDelayMinutes(c.followUpDelayMinutes ?? 0);
+        setFollowUpOnlyIfNoClick(c.followUpOnlyIfNoClick ?? false);
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
@@ -433,6 +436,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
       followUpEnabled,
       followUpMessage: followUpEnabled ? followUpMessage.trim() : "",
       followUpDelayMinutes: followUpEnabled ? followUpDelayMinutes : 0,
+      followUpOnlyIfNoClick: followUpEnabled ? followUpOnlyIfNoClick : false,
       isActive: activeValue,
     };
 
@@ -947,7 +951,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
           <div className="mt-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-foreground">
-                {t("a follow-up thank-you message")}
+                {t("a follow-up message")}
               </span>
               <Toggle
                 on={followUpEnabled}
@@ -982,10 +986,21 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
                     {t("minutes after the link")}
                   </span>
                 </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-foreground">
+                    {t("only if they don't click the link")}
+                  </span>
+                  <Toggle
+                    on={followUpOnlyIfNoClick}
+                    onToggle={() => setFollowUpOnlyIfNoClick(!followUpOnlyIfNoClick)}
+                  />
+                </div>
                 <p className="text-xs text-muted">
                   {followUpDelayMinutes > 0
                     ? t("Sent {minutes} min after they tap through.", { minutes: followUpDelayMinutes })
                     : t("Sent right after they tap through.")}
+                  {followUpOnlyIfNoClick &&
+                    ` ${t("Skipped for anyone who opened a link by then, so give them time: an hour or more works well.")}`}
                   {" {username}"} {t("personalizes it. Max 24 hours, to stay inside Instagram's messaging window.")}
                 </p>
               </div>

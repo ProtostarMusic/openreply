@@ -404,7 +404,6 @@
   "Zernio, OpenReply sponsor": "Zernio，OpenReply 贊助商",
   "a DM with a link": "含有連結的私訊",
   "a follow requirement first": "先要求追蹤帳號",
-  "a follow-up thank-you message": "後續感謝訊息",
   "a specific post or reel": "指定貼文或 Reels",
   "a specific word or words": "指定關鍵字",
   "also reply when someone DMs": "收到私訊時也回覆",
@@ -468,5 +467,9 @@
   "{name} Campaign Report": "{name} 活動報表",
   "{type} post": "{type} 貼文",
   "”": "」",
-  "← Campaigns": "← 返回活動列表"
+  "← Campaigns": "← 返回活動列表",
+  "a follow-up message": "後續訊息",
+  "only if they don't click the link": "僅在對方未點擊連結時",
+  "Skipped for anyone who opened a link by then, so give them time: an hour or more works well.": "屆時已開啟連結的人不會收到，所以請預留時間：一小時以上效果較好。",
+  "Only to people who haven't clicked the link.": "僅傳給尚未點擊連結的人。"
 }

@@ -403,7 +403,6 @@
   "Zernio, OpenReply sponsor": "Zernio, спонсор OpenReply",
   "a DM with a link": "сообщение со ссылкой",
   "a follow requirement first": "сначала требование подписки",
-  "a follow-up thank-you message": "благодарность следующим сообщением",
   "a specific post or reel": "конкретный пост или Reels",
   "a specific word or words": "определённое слово или слова",
   "also reply when someone DMs": "также отвечать, когда в директ пишут",
@@ -468,5 +467,9 @@
   "{name} Campaign Report": "Отчёт по кампании «{name}»",
   "{type} post": "Пост {type}",
   "”": "»",
-  "← Campaigns": "← Кампании"
+  "← Campaigns": "← Кампании",
+  "a follow-up message": "следующее сообщение",
+  "only if they don't click the link": "только если не перешли по ссылке",
+  "Skipped for anyone who opened a link by then, so give them time: an hour or more works well.": "Не отправляется тем, кто к тому времени уже открыл ссылку, поэтому дайте время: час или больше подойдёт.",
+  "Only to people who haven't clicked the link.": "Только тем, кто не перешёл по ссылке."
 }

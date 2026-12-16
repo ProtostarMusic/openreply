@@ -1419,6 +1419,19 @@ async function processFollowUp(job: Job<ProcessFollowUpJob>): Promise<void> {
     return;
   }
 
+  // "Only if they haven't clicked": links in DMs carry this recipient's token
+  // (?r=hashRecipientId), so a click on any of the campaign's links counts.
+  if (automation.followUpOnlyIfNoClick) {
+    const clicked = await prisma.linkClick.findFirst({
+      where: {
+        automationId: automation.id,
+        recipientHash: hashRecipientId(userId),
+      },
+      select: { id: true },
+    });
+    if (clicked) return;
+  }
+
   let accessToken: InstagramContext;
   try {
     accessToken = await createInstagramContext(

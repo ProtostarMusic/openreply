@@ -403,7 +403,6 @@
   "Zernio, OpenReply sponsor": "Zernio, patrocinador de OpenReply",
   "a DM with a link": "un DM con un enlace",
   "a follow requirement first": "primero, el requisito de seguirte",
-  "a follow-up thank-you message": "un mensaje de agradecimiento después",
   "a specific post or reel": "una publicación o reel concreto",
   "a specific word or words": "una o varias palabras concretas",
   "also reply when someone DMs": "responder también cuando alguien envíe por DM",
@@ -468,5 +467,9 @@
   "{name} Campaign Report": "Informe de la campaña {name}",
   "{type} post": "Publicación {type}",
   "”": "”",
-  "← Campaigns": "← Campañas"
+  "← Campaigns": "← Campañas",
+  "a follow-up message": "un mensaje de seguimiento",
+  "only if they don't click the link": "solo si no hacen clic en el enlace",
+  "Skipped for anyone who opened a link by then, so give them time: an hour or more works well.": "Se omite para quien ya abrió un enlace para entonces, así que dales tiempo: una hora o más funciona bien.",
+  "Only to people who haven't clicked the link.": "Solo a quienes no han hecho clic en el enlace."
 }

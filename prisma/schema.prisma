@@ -218,6 +218,9 @@ model Automation {
   // Minutes to wait after the link is delivered before sending the follow-up.
   // 0 sends it right away.
   followUpDelayMinutes Int @default(0)
+  // Send the follow-up only to recipients with no recorded click on any of
+  // this campaign's tracked links (matched by the link's recipient token).
+  followUpOnlyIfNoClick Boolean @default(false)
   publicReplyEnabled Boolean @default(false)
   publicReplyMessage String?
   publicReplyMessages String[] @default([])
