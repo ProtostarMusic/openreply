@@ -25,6 +25,8 @@ import {
   type ImportRow,
 } from "@/lib/import-queue";
 
+const DEFAULT_FOLLOW_UP_DELAY_MINUTES = 120;
+
 type TriggerScope = "specific" | "any" | "next";
 type MatchMode = "specific" | "any";
 
@@ -184,8 +186,12 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
     useState("i'm following");
   const [followUpEnabled, setFollowUpEnabled] = useState(false);
   const [followUpMessage, setFollowUpMessage] = useState("");
-  const [followUpDelayMinutes, setFollowUpDelayMinutes] = useState(0);
-  const [followUpOnlyIfNoClick, setFollowUpOnlyIfNoClick] = useState(false);
+  // A new follow-up starts as a reminder: 2 hours later, only to people who
+  // haven't clicked the link yet.
+  const [followUpDelayMinutes, setFollowUpDelayMinutes] = useState(
+    DEFAULT_FOLLOW_UP_DELAY_MINUTES
+  );
+  const [followUpOnlyIfNoClick, setFollowUpOnlyIfNoClick] = useState(true);
 
   const [previewTab, setPreviewTab] = useState<PreviewTab>("dm");
 
@@ -294,8 +300,12 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
         );
         setFollowUpEnabled(c.followUpEnabled ?? false);
         setFollowUpMessage(c.followUpMessage ?? "");
-        setFollowUpDelayMinutes(c.followUpDelayMinutes ?? 0);
-        setFollowUpOnlyIfNoClick(c.followUpOnlyIfNoClick ?? false);
+        // A campaign without a follow-up keeps the new-follow-up defaults, so
+        // switching it on later starts from them rather than 0 minutes.
+        if (c.followUpEnabled) {
+          setFollowUpDelayMinutes(c.followUpDelayMinutes ?? 0);
+          setFollowUpOnlyIfNoClick(c.followUpOnlyIfNoClick ?? false);
+        }
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
